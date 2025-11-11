@@ -5,15 +5,16 @@ import cors from "cors";
 import bodyParser from "body-parser";
 import dotenv from "dotenv";
 import { ApolloServer } from "@apollo/server";
-import { expressMiddleware } from "@as-integrations/express4";
+import { expressMiddleware } from '@as-integrations/express5';
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
 dotenv.config()
 import { typeDefs, resolvers } from "./schema.js";   
 
 const app = express();
-const httpServer = http.createServer(app);
+// app.use(express.json())
 
- await mongoose
+const httpServer = http.createServer(app);
+  await mongoose
   .connect(process.env.MONGO_CONNECTION_STRING)
   .then(() => console.log("✅ MongoDB Connected"))
   .catch((err) => console.error(err));
@@ -29,7 +30,7 @@ await server.start();
  app.use(
   "/graphql",
   cors(),
-  bodyParser.json(),
+  express.json(),
   expressMiddleware(server)
 );
 
